@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panel Admin - Jadwal Pelajaran</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+      <h1>Panel Admin</h1>
+      <button id="logoutBtn" style="padding: 8px 16px; background:#dc2626; color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:600;">Logout</button>
+    </header>
+
+    <form id="jadwalForm" style="margin-bottom: 30px;">
+      <input type="hidden" id="jadwalId" />
+      <label for="hari">Hari</label>
+      <input type="text" id="hari" placeholder="Contoh: Senin" required autocomplete="off" />
+
+      <label for="jam">Jam</label>
+      <input type="text" id="jam" placeholder="Contoh: 07:30 - 08:15" required autocomplete="off" />
+
+      <label for="mapel">Mata Pelajaran</label>
+      <input type="text" id="mapel" placeholder="Contoh: Matematika" required autocomplete="off" />
+
+      <label for="guru">Guru</label>
+      <input type="text" id="guru" placeholder="Contoh: Pak Asep Wahyu" required autocomplete="off" />
+
+      <button type="submit" style="margin-top:15px;">Simpan Jadwal</button>
+    </form>
+
+    <table id="jadwalTable" class="jadwal-table">
+      <thead>
+        <tr>
+          <th>Hari</th>
+          <th>Jam</th>
+          <th>Mata Pelajaran</th>
+          <th>Guru</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data jadwal muncul di sini -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Cek login admin
+    if (localStorage.getItem('isAdminLoggedIn') !== 'true') {
+      alert('Silakan login terlebih dahulu!');
+      window.location.href = 'login.html';
+    }
+
+    // Logout button
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('isAdminLoggedIn');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

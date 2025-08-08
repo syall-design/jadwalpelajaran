@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login Admin</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Login Admin</h1>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="username">Username</label>
+      <input id="username" type="text" required autocomplete="off" />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required autocomplete="off" />
+
+      <div id="error" class="message"></div>
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="link-text">
+      Belum punya akun? <a href="register.html">Daftar di sini</a>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

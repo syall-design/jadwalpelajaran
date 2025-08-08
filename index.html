@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jadwal Pelajaran</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* Logo kelas dan sekolah */
+  .logo-kelas, .logo-sekolah {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 120px;
+    height: auto;
+    margin-bottom: 12px;
+  }
+
+  /* Footer */
+  footer {
+    font-size: 0.85rem;
+    color: #a5b4fc;
+    text-align: center;
+    margin-bottom: 30px;
+    user-select: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  /* Animasi fade-in untuk tabel */
+  #jadwalTable {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+  <div class="logo-container">
+    <img src="https://files.catbox.moe/5oj4vb.jpg" alt="Logo Kelas X DKV 1" class="logo" />
+  </div>
+
+  <!-- footer, judul, dan isi tetap seperti sebelumnya -->
+
+    <!-- Footer di bawah logo -->
+    <footer>
+      &copy;
+             2025 Kelas X DKV 1 
+      "Berkarya untuk masa depan cerah"
+    </footer>
+
+    <h1>Jadwal Pelajaran</h1>
+
+    <p style="
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    ">
+      Selamat datang di portal Jadwal Pelajaran Kelas X DKV 1.<br />
+      Disini kamu dapat melihat jadwal terbaru dengan mudah dan cepat,<br />
+      membantu mengatur waktu belajar secara efektif dan terstruktur.<br />
+      Semangat belajar dan berkarya di dunia desain komunikasi visual!
+    </p>
+
+    <table id="jadwalTable" class="jadwal-table">
+      <thead>
+        <tr>
+          <th>Hari</th>
+          <th>Jam</th>
+          <th>Mata Pelajaran</th>
+          <th>Guru</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data jadwal muncul di sini -->
+      </tbody>
+    </table>
+    <div class="link-text" style="margin-top: 20px;">
+      <a href="login.html">Login Admin</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Render jadwal di halaman utama
+    document.addEventListener('DOMContentLoaded', () => {
+      const jadwal = JSON.parse(localStorage.getItem('jadwalPelajaran') || '[]');
+      const tbody = document.querySelector('#jadwalTable tbody');
+      tbody.innerHTML = '';
+      if (jadwal.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#cbd5e1;">Belum ada jadwal pelajaran.</td></tr>';
+      } else {
+        jadwal.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.hari}</td>
+            <td>${item.jam}</td>
+            <td>${item.mapel}</td>
+            <td>${item.guru}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
